@@ -1,0 +1,18 @@
+# Build artifacts
+build/
+*.app
+
+# macOS noise
+.DS_Store
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+
+# Swift
+.build/
+.swiftpm/
+Packages/
+Package.pins
+Package.resolved
