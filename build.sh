@@ -51,7 +51,7 @@ cat > "$APP_DIR/Contents/Info.plist" <<EOF
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSAccessibilityUsageDescription</key>
-    <string>QuillFix uses the macOS Accessibility API to read the selected text from any text field on your Mac and replace it with the corrected version. Used only when you trigger a fix (menu bar → Fix Selected Text or ⌃⌥F).</string>
+    <string>QuillFix uses the macOS Accessibility API to read and fix text in any text field when you press Tab. No data leaves your Mac unless you're using Ollama over HTTP.</string>
     <key>NSAppleEventsUsageDescription</key>
     <string>QuillFix needs to send keyboard events (Cmd+C / Cmd+V) as a fallback for apps that don't expose the Accessibility API.</string>
 </dict>
@@ -60,8 +60,12 @@ EOF
 
 echo "Built $APP_DIR"
 echo ""
-echo "To run:"
-echo "  open $APP_DIR"
+echo "To run (run binary directly — do NOT use 'open'):"
+echo "  $MACOS_DIR/$APP_NAME"
 echo ""
 echo "To install in /Applications:"
 echo "  cp -R $APP_DIR /Applications/"
+echo "  /Applications/QuillFix.app/Contents/MacOS/QuillFix &"
+echo ""
+echo "NOTE: 'open' will NOT work — it creates the app in a restricted security"
+echo "      context where Tab interception is blocked. Use the binary directly."

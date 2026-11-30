@@ -1,107 +1,123 @@
 # QuillFix
 
-A tiny macOS menu bar app that fixes spelling and grammar in **any**
-text field on your Mac, using a local Ollama model. The same idea as
-Quill's in-editor Tab-to-fix, but system-wide.
+**Press Tab to fix spelling and grammar in any text field.**
 
-## What it does
+QuillFix sits in your menu bar. Whenever you press Tab in a text field — Mail, Safari, TextEdit, Notes, Slack, whatever — QuillFix silently intercepts it, fixes all text from the cursor to the end of the line using a local Ollama model (or Apple Intelligence), writes the correction back, then sends the Tab to the app so focus still moves normally.
 
-- Lives in your menu bar (no dock icon, no window).
-- Reads your selection using the **macOS Accessibility API**
-  (works in Mail compose, browser textareas, TextEdit, Notes, Slack,
-  Finder rename, Terminal is intentionally skipped, password fields
-  are skipped, anywhere a text input has focus and supports AX).
-- Sends the text to your local Ollama with a "fix spelling and
-  grammar only" prompt.
-- Writes the corrected text back into the same field.
-- All in one click. Or ⌃⌥F.
+No selecting, no copying, no pasting. Just type and Tab.
 
-## Quick start
+---
+
+## Get it
+
+**£5** — the built app, in one download:
+
+**[amrree.gumroad.com/l/quillfix](https://amrree.gumroad.com/l/quillfix)**
 
 ```bash
-cd ~/Projects/QuillFix
-./build.sh
-open build/QuillFix.app
+unzip QuillFix-1.0.0-macos-arm64.zip
+open QuillFix.app
 ```
 
-Then grant Accessibility permission when prompted (or via the menu bar
-→ "Grant Accessibility permission…"). Make sure Ollama is running
-locally with a model pulled. Click the menu bar icon, choose
-**Fix Selected Text** (or press ⌃⌥F) with text selected in any app.
-Done.
+One small binary — 400 KB, native Swift, no runtime to install.
 
-## How it works
+The source is **MIT licensed and free on GitHub**. Paying £5 buys the built
+app, the download, and an email address when it breaks — not access to the
+code. If you would rather build it yourself, the section below is how.
 
-When you trigger a fix:
-
-1. The app checks if it has Accessibility permission. If not, it shows
-   a prompt that opens System Settings → Privacy & Security →
-   Accessibility so you can grant it.
-2. The app asks macOS for the currently focused accessibility element.
-3. If that element is a text-like role (text field, text area, search
-   field, combo box, or editable static text) — and it's not a
-   password field or Terminal — it reads the selected text.
-4. The text is sent to Ollama with a careful system prompt that
-   constrains the model to fixing only — no rephrasing, no
-   commentary.
-5. The corrected text is written back into the same focused element
-   via `kAXSelectedTextAttribute` (replaces the selection in place).
-6. If the AX write fails for any reason, the app falls back to a
-   clipboard + Cmd+C/Cmd+V path.
-
-## Where it works
-
-Tested mentally against: Mail compose windows, TextEdit, Notes,
-Safari/Chrome textareas, Slack message box, Finder file rename,
-Spotlight search, browser URL bars (with selection), VS Code, Atom,
-Sublime, terminal emulators are **deliberately skipped**, password
-fields are **deliberately skipped**.
-
-If a focused field doesn't expose `kAXSelectedTextAttribute` as
-writable, the app falls back to clipboard-based fix (Cmd+C then
-Cmd+V). The user's clipboard is preserved.
-
-## Settings
-
-Stored in `UserDefaults` under `QuillFix.settings.v1`. Edit via the
-menu bar → **Settings…**.
-
-| Setting | Default | Notes |
-|---|---|---|
-| Ollama URL | `http://localhost:11434` | Any Ollama-compatible server |
-| Model | `gemma4:31b` | Dropdown auto-populates from `/api/tags` |
-| Temperature | 0.1 | Low — keeps the fix conservative |
-| System prompt | *(see Settings)* | Tuned for "fix only" behaviour |
-
-## Files
-
-- `QuillFix.swift` — single-file app (SettingsStore, OllamaClient,
-  AXFixer, ClipboardFallback, FixRunner, SwiftUI settings view,
-  menu bar status item).
-- `build.sh` — compiles the Swift and wraps it in a `.app` bundle
-  with the right Info.plist (including `NSAccessibilityUsageDescription`).
-
-## Hotkey
-
-⌃⌥F (Control + Option + F). The menu bar item always shows whether
-the app has Accessibility permission, and clicking the warning row
-opens System Settings.
+---
 
 ## Requirements
 
-- macOS 13+
-- Ollama running locally (`ollama serve`)
-- A pulled model, e.g. `ollama pull gemma4:31b`
-- Accessibility permission granted to `QuillFix.app`
+- macOS
+- **Accessibility permission** — required for reading and writing text in other apps (System Settings → Privacy & Security → Accessibility → enable QuillFix)
+- **Ollama** running locally (`ollama serve`) — or Apple Intelligence (macOS 26+)
 
-## Roadmap
+## Setup
 
-- Configurable global hotkey
-- Inline diff preview before applying
-- Multiple named profiles (e.g. "fix only" vs "rewrite" vs "summarize")
-- Service-menu entry ("Services → Fix Selection") as a second
-  invocation path
+```bash
+# Install Ollama and pull a model
+brew install ollama
+ollama pull gemma4:31b   # or any model you prefer
 
-## License
+# Build the app
+./build.sh
 
-Personal project. Use freely.
+# Run it
+./build/QuillFix.app/Contents/MacOS/QuillFix
+```
+
+> **Launch the binary, not the bundle.** `open QuillFix.app` puts the app in a
+> LaunchServices context where the event tap is blocked, and QuillFix then
+> appears to do nothing. Run
+> `./build/QuillFix.app/Contents/MacOS/QuillFix` instead. This is a known
+> macOS restriction, not a bug in the app.
+
+On first launch, macOS will prompt you to grant Accessibility permission.
+QuillFix won't work without it.
+
+## Usage
+
+1. Click into any text field and start typing.
+2. Press **Tab** when you want to fix the text from the cursor to the end of the line.
+3. QuillFix reads the text, sends it to the model, replaces it in place, then sends Tab to the app.
+4. The menu bar icon shows status — click it to see what happened or change settings.
+
+If the model makes no changes, QuillFix does nothing (Tab still moves focus normally).
+
+If QuillFix cannot service a Tab — a fix is already running, or the app has
+not been granted Accessibility — it **passes the Tab straight through**
+instead of swallowing it. A key interceptor that breaks the keyboard when it
+fails is worse than no interceptor at all.
+
+## Settings
+
+Click the menu bar icon → **Settings** to change:
+
+- **Engine**: Ollama (local, default) or Apple Intelligence
+- **Ollama URL**: defaults to `http://localhost:11434`
+- **Model**: pick from whatever you have pulled (`ollama list`)
+- **System prompt**: what the model is told to do
+- **Temperature**: creativity vs precision (lower = more precise)
+- **Notifications**: show status in the menu bar
+
+## Engine notes
+
+### Ollama
+Runs entirely locally — no data leaves your machine. Any Ollama model works; smaller models like `gemma4:31b`, `qwen3:14b`, or `phi4-mini` are fast enough for real-time use.
+
+### Apple Intelligence
+Uses macOS Writing Tools when available (macOS 26+). Falls back to Ollama if AI is unavailable.
+
+## The self-test
+
+QuillFix intercepts a key **system-wide**, so the part that matters most is
+the hand-over from the CGEvent tap's thread to the main thread. That hand-over
+used to fail silently: the Tab was swallowed and nothing happened.
+
+The app ships a self-test for it. It needs no Accessibility permission and
+never touches the keyboard:
+
+```bash
+./build/QuillFix.app/Contents/MacOS/QuillFix --selftest
+```
+
+```
+selftest: PASS — the tap hand-over reaches the main thread
+```
+
+It signals the run loop source from a separate thread and checks that the
+callback arrives on the main thread — the same hand-over the event tap uses.
+
+## Uninstall
+
+```bash
+# Remove the app
+rm -rf /Applications/QuillFix.app
+# Clear settings
+defaults delete com.quillfix.app
+```
+
+## Licence
+
+MIT — see `LICENSE`.
