@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuillFix — press Tab to fix spelling and grammar in any text field</title>
+<meta name="description" content="QuillFix sits in your macOS menu bar. Press Tab in any text field and a local model fixes the spelling and grammar from the cursor to the end of the line, then the Tab carries on as normal. MIT licensed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QuillFix — press Tab to fix spelling and grammar in any text field">
+<meta property="og:description" content="Press Tab in any text field. A local model rewrites the line and the Tab carries on as normal.">
+<meta property="og:image" content="media/01-settings.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <span class="mark">QUILLFIX</span>
+    <nav>
+      <a href="#how">how it works</a>
+      <a href="#screens">screens</a>
+      <a href="#get">get it</a>
+      <a class="btn" href="https://github.com/TheSolai/quillfix">GitHub</a>
+      <a class="btn" href="https://amrree.gumroad.com/l/quillfix">Get it — £5</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">native macOS · 400 KB · the model runs on your machine</p>
+    <h1>Press <em>Tab</em> in any text field<br>and it comes back correct.</h1>
+    <p class="lede">
+      QuillFix sits in your menu bar. Type a sentence with mistakes in it, press
+      <strong>Tab</strong>, and a local model rewrites everything from the cursor to the end of
+      the line — then the Tab is passed on, so focus moves exactly where it was going to move.
+    </p>
+    <p class="lede">
+      No selecting, no copying, no pasting. Mail, Safari, TextEdit, Notes, Slack — anywhere you
+      can type, it works.
+    </p>
+    <div class="cta">
+      <a class="btn big" href="https://amrree.gumroad.com/l/quillfix">Get it — £5</a>
+      <a class="btn ghost big" href="#how">See how it works</a>
+    </div>
+    <pre class="cmd"><span class="p">$</span> unzip QuillFix-1.0.0-macos-arm64.zip
+<span class="p">$</span> open QuillFix.app
+
+  before   i recieve teh package and it was verry good, thankyu
+  after    I receive the package and it was very good. Thank you.</pre>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <h2>Four things, and then it is out of the way.</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>What it does</h3>
+        <ol class="steps" style="margin-top:0;padding-left:20px">
+          <li>You press <strong>Tab</strong> in a text field.</li>
+          <li>QuillFix reads the line from the cursor to the end.</li>
+          <li>A local model rewrites it.</li>
+          <li>The corrected text is written back in place, and the Tab goes on to the app.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>What it will not do</h3>
+        <ul>
+          <li>Swallow your Tab. If QuillFix cannot service it — a fix is already running, or
+            Accessibility has not been granted — the Tab is passed straight through.</li>
+          <li>Touch anything but the line you were on.</li>
+          <li>Send a character anywhere. Ollama runs locally; Apple Intelligence runs on the Mac.</li>
+          <li>Do anything if the model makes no changes — the Tab just moves focus.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">
+      A key interceptor that breaks the keyboard when it fails is worse than no interceptor at
+      all, so failing open is the design, not an afterthought.
+    </p>
+  </div>
+</section>
+
+<section class="band" id="watch">
+  <div class="wrap">
+    <h2>Watch the line get rewritten.</h2>
+    <p class="sub">
+      The text below is the model's own output — it came from the app's own client, against a
+      local Ollama model, with the system prompt the app ships. The animation shows the line
+      being written; the wording is the model's.
+    </p>
+    <div class="media">
+      <video class="hero-video" controls playsinline preload="metadata" poster="media/quillfix-demo-poster.png">
+        <source src="media/quillfix-demo.mp4" type="video/mp4">
+        Your browser cannot play this video.
+        <a href="media/quillfix-demo.mp4">Download the MP4 instead.</a>
+      </video>
+      <p class="caption">
+        Tab, and the line comes back correct.
+      </p>
+    </div>
+    <div class="media">
+      <img class="loop" src="media/quillfix-demo.gif" alt="An animated loop of QuillFix rewriting a misspelled line into a corrected one" loading="lazy">
+      <p class="caption">
+        The same thing as an animated loop, if you would rather not press play.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="shots" id="screens">
+  <div class="wrap">
+    <h2>The screens.</h2>
+    <p class="sub">
+      These are the real app. The settings window is the app's own
+      <code>SettingsView</code>, the menu is the app's own <code>NSMenu</code>, and the model
+      picker is listing the models Ollama actually has.
+    </p>
+    <figure>
+      <img src="media/01-settings.png" alt="The QuillFix settings window: the engine picker, the Ollama URL, the model list showing qwen3:14b, the temperature slider and the system prompt">
+      <figcaption>Settings — engine, Ollama URL, model, temperature, and the system prompt you can rewrite.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/04-settings-apple.png" alt="The same settings window with Apple Intelligence selected instead of Ollama">
+      <figcaption>The same window with Apple Intelligence selected — the local macOS model, no server needed.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/02-menu.png" alt="The QuillFix menu bar menu, showing status, the engine in use, and the settings and quit items">
+      <figcaption>The menu bar item — the status of the last fix, the engine in use, and the settings.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/03-before-after.png" alt="A misspelled line and the corrected line the local model returned">
+      <figcaption>Before and after — the same line, and what the model made of it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt numbers" id="numbers">
+  <div class="wrap">
+    <h2>What you get.</h2>
+    <div class="stats">
+      <div class="stat"><span class="n">400<span style="font-size:22px"> KB</span></span><span class="l">the whole binary</span></div>
+      <div class="stat good"><span class="n">0</span><span class="l">characters sent anywhere</span></div>
+      <div class="stat"><span class="n">1</span><span class="l">key: Tab</span></div>
+      <div class="stat"><span class="n">MIT</span><span class="l">the licence</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="get">
+  <div class="wrap narrow">
+    <h2>Get it — £5</h2>
+    <p class="sub">
+      The built app is <strong>£5</strong>, one small download, and it installs itself wherever you
+      want it.
+    </p>
+    <div class="cta">
+      <a class="btn big" href="https://amrree.gumroad.com/l/quillfix">Get it on Gumroad — £5</a>
+      <a class="btn ghost big" href="https://github.com/TheSolai/quillfix/releases/tag/v1.0.0">Source archive</a>
+    </div>
+    <p class="note">
+      <strong>The source is MIT and it is public anyway.</strong> It is on GitHub and it stays
+      there, so you can read it, change it and ship it yourself. Paying £5 buys the built app, an
+      install that puts it where you want it, and an email address when it breaks. It does not buy
+      access to the code.
+    </p>
+    <p class="note">
+      <strong>Requirements:</strong> macOS, <strong>Accessibility</strong> permission — QuillFix
+      has to be allowed to read and write text in other apps — and either Ollama running locally
+      or Apple Intelligence on macOS 26+.
+    </p>
+    <p class="note">
+      <strong>One thing worth saying plainly:</strong> QuillFix intercepts a key
+      <em>system-wide</em>, on purpose, with your permissions. That is the whole product. It reads
+      the line you are on and writes the line back — nothing else, and nothing anywhere.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>QuillFix</strong> — MIT licensed, © 2026 Annemarie Lee.
+    <div class="small">
+      <a href="https://github.com/TheSolai/quillfix">Source on GitHub</a> ·
+      <a href="https://amrree.gumroad.com/l/quillfix">Buy the built app — £5</a> ·
+      <a href="https://thesolai.github.io/store/quillfix/">Store page</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -486,7 +486,10 @@ struct SettingsView: View {
             }
         }
         .padding(20)
-        .frame(width: 540, height: store.settings.useAppleIntelligence ? 420 : 580)
+        // A minimum height, not a fixed one: the content is a little taller
+        // than the old fixed frame, and a fixed frame clipped the title and
+        // the reset button off the top and bottom of the window.
+        .frame(minWidth: 540, maxWidth: 540, minHeight: store.settings.useAppleIntelligence ? 420 : 580)
         .task { await loadModels() }
     }
 

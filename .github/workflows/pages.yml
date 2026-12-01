@@ -1,0 +1,56 @@
+name: Deploy the QuillFix site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "docs/media/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/media
+          cp site/index.html _site/index.html
+          cp site/style.css _site/style.css
+          # The screenshots, the video and the animated loop.
+          cp docs/media/*.png _site/media/
+          cp docs/media/*.gif _site/media/ 2>/dev/null || true
+          cp docs/media/*.mp4 _site/media/ 2>/dev/null || true
+
+      - name: Build the social card
+        run: |
+          if [ -f _site/media/01-settings.png ]; then
+            cp _site/media/01-settings.png _site/og-card.png
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
