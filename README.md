@@ -10,7 +10,7 @@ No selecting, no copying, no pasting. Just type and Tab.
 
 ## Get it
 
-**£5** — the built app, in one download:
+**£7** — the built app, in one download:
 
 **[amrree.gumroad.com/l/quillfix](https://amrree.gumroad.com/l/quillfix)**
 
@@ -31,8 +31,7 @@ appears to do nothing. Run
 says the same thing, and why.
 
 The source is **MIT licensed and free on GitHub**, and the release carries it.
-£5 buys the built app, an install that puts it where you want it, and an email
-address when it breaks — not access to the code. If you would rather build it
+£7 buys the built app, an install that puts it where you want it, and every future update — not access to the code. If you would rather build it
 yourself, the section below is how.
 
 ---
