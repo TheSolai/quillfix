@@ -16,10 +16,17 @@ No selecting, no copying, no pasting. Just type and Tab.
 
 ```bash
 unzip QuillFix-1.0.0-macos-arm64.zip
-open QuillFix.app
+xattr -dr com.apple.quarantine "QuillFix.app"   # if macOS flagged the download
+./QuillFix.app/Contents/MacOS/QuillFix
 ```
 
 One small binary — 400 KB, native Swift, no runtime to install.
+
+**Launch the binary, not the bundle.** `open QuillFix.app` puts the app in a
+LaunchServices context where the event tap is blocked, and QuillFix then
+appears to do nothing. Run
+`./QuillFix.app/Contents/MacOS/QuillFix` instead. The Setup section below
+says the same thing, and why.
 
 The source is **MIT licensed and free on GitHub**, and the release carries it.
 £5 buys the built app, an install that puts it where you want it, and an email

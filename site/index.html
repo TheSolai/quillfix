@@ -45,10 +45,16 @@
       <a class="btn ghost big" href="#how">See how it works</a>
     </div>
     <pre class="cmd"><span class="p">$</span> unzip QuillFix-1.0.0-macos-arm64.zip
-<span class="p">$</span> open QuillFix.app
+<span class="p">$</span> ./QuillFix.app/Contents/MacOS/QuillFix
 
   before   i recieve teh package and it was verry good, thankyu
   after    I receive the package and it was very good. Thank you.</pre>
+    <p class="note">
+      <strong>Launch the binary, not the bundle.</strong> <code>open QuillFix.app</code> puts
+      the app in a LaunchServices context where the event tap is blocked, and QuillFix then
+      appears to do nothing — so run
+      <code>./QuillFix.app/Contents/MacOS/QuillFix</code> instead.
+    </p>
   </div>
 </section>
 
