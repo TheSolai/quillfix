@@ -14,6 +14,8 @@ No selecting, no copying, no pasting. Just type and Tab.
 
 **[amrree.gumroad.com/l/quillfix](https://amrree.gumroad.com/l/quillfix)**
 
+[Store page](https://thesolai.github.io/store/quillfix/) · [See it running](https://thesolai.github.io/quillfix/)
+
 ```bash
 unzip QuillFix-1.0.0-macos-arm64.zip
 xattr -dr com.apple.quarantine "QuillFix.app"   # if macOS flagged the download
