@@ -58,6 +58,14 @@ cat > "$APP_DIR/Contents/Info.plist" <<EOF
 </plist>
 EOF
 
+# Sign the bundle ad-hoc. An unsigned .app is refused by Gatekeeper when it
+# arrives from a download, and swiftc only signs the binary, not the bundle —
+# so without this the bundle has no _CodeSignature directory and
+# `codesign --verify` fails on the very first thing a customer does.
+echo "Signing (ad-hoc)…"
+codesign --force --deep --sign - "$APP_DIR"
+codesign --verify --deep --strict "$APP_DIR"
+
 echo "Built $APP_DIR"
 echo ""
 echo "To run (run binary directly — do NOT use 'open'):"
